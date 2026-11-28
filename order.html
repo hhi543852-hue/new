@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Order Details | Friends Pet Shop</title>
+    <link rel="stylesheet" href="../css/order.css">
+</head>
+
+<body>
+
+    <header class="head-logo">
+        <div class="text">
+            <h1>
+                Friends Pet Shop
+                <img src="../assets/logo.png" alt="Friends Pet Shop Logo">
+            </h1>
+        </div>
+    </header>
+
+    <div class="container">
+
+        <div class="title">
+            <h2>Place Your Order 🛒</h2>
+            <p>Fill your details to complete your shopping</p>
+        </div>
+
+        <form id="orderForm">
+
+            <h3 class="section-title">Customer Details</h3>
+
+            <div class="form-group">
+                <label>Full Name *</label>
+                <input type="text" id="name" placeholder="Enter your full name" required>
+            </div>
+
+            <div class="row">
+                <div class="form-group">
+                    <label>Mobile Number *</label>
+                    <input type="tel" id="mobile" placeholder="10 digit mobile number" pattern="[0-9]{10}"
+                        maxlength="10" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Email Address *</label>
+                    <input type="email" id="email" placeholder="Enter your email" required>
+                </div>
+            </div>
+
+            <h3 class="section-title">Delivery Address</h3>
+
+            <div class="form-group">
+                <label>Full Address *</label>
+                <textarea id="address" placeholder="House number, street, area..." required></textarea>
+            </div>
+
+            <div class="row">
+                <div class="form-group">
+                    <label>City *</label>
+                    <input type="text" id="city" placeholder="Enter city" required>
+                </div>
+
+                <div class="form-group">
+                    <label>PIN Code *</label>
+                    <input type="text" id="pincode" placeholder="6 digit PIN code" pattern="[0-9]{6}" maxlength="6"
+                        required>
+                </div>
+            </div>
+
+            <h3 class="section-title">Payment Method *</h3>
+
+            <div class="payment-box">
+
+                <div class="payment-option">
+                    <input type="radio" name="payment" value="Cash on Delivery" required>
+                    <label>Cash on Delivery</label>
+                </div>
+
+                <div class="payment-option">
+                    <input type="radio" name="payment" value="UPI">
+                    <label>UPI Payment</label>
+                </div>
+
+                <div class="payment-option">
+                    <input type="radio" name="payment" value="Card">
+                    <label>Debit / Credit Card</label>
+                </div>
+
+            </div>
+
+            <div class="buttons">
+
+                <a href="/html/fish.html" class="back1">
+                    ← Back to Shopping
+                </a>
+
+                <button type="submit" class="back">
+                    Confirm Your Order 🛒
+                </button>
+
+            </div>
+
+            <p id="message"></p>
+
+        </form>
+
+
+
+
+
+        <div class="success-screen" id="successScreen">
+
+            <div class="loader-box" id="loaderBox">
+
+                <div class="loader-circle">
+                    <div class="loader-inner"></div>
+                </div>
+
+                <h2>PROCESSING ORDER</h2>
+                <p id="loadingText">Connecting to server...</p>
+
+                <div class="progress-bar">
+                    <div class="progress-fill"></div>
+                </div>
+
+            </div>
+
+            <div class="success-card" id="successCard">
+
+                <div class="success-tick">✓</div>
+
+                <h1>ORDER PLACED!</h1>
+                <h2>SUCCESSFULLY 🎉</h2>
+
+                <p>Your order has been confirmed.</p>
+
+                <h3>Friends Pet Shop 🐾</h3>
+
+                <a href="/html/fish.html">
+                    Continue Shopping →
+                </a>
+
+            </div>
+
+        </div>
+
+        <audio id="successSound" preload="auto" src="../assets/success.mp3"></audio>
+
+
+
+
+        <script type="module">
+
+
+            import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+
+            import {
+                getFirestore,
+                collection,
+                addDoc,
+                serverTimestamp
+            } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+
+            // Firebase Configuration
+            const firebaseConfig = {
+                apiKey: "AIzaSyDpEBzgC47qC2qhH0yqaQJCWTStzQYRs5I",
+                authDomain: "friends-pet-shop.firebaseapp.com",
+                projectId: "friends-pet-shop",
+                storageBucket: "friends-pet-shop.firebasestorage.app",
+                messagingSenderId: "541074160968",
+                appId: "1:541074160968:web:52a272aba1d95d7022877d"
+            };
+
+            // Firebase Connect
+            const app = initializeApp(firebaseConfig);
+            const db = getFirestore(app);
+
+            // Product Details from URL
+            const params = new URLSearchParams(window.location.search);
+
+            const productName = params.get("product") || "Not selected";
+            const productPrice = params.get("price") || "Not specified";
+
+            // Order Form
+            const orderForm = document.getElementById("orderForm");
+
+            orderForm.addEventListener("submit", async function (event) {
+
+                event.preventDefault();
+
+                const paymentOption = document.querySelector(
+                    'input[name="payment"]:checked'
+                );
+
+                if (!paymentOption) {
+                    alert("Please select Payment Method!");
+                    return;
+                }
+
+                const order = {
+                    productName: productName,
+                    productPrice: productPrice,
+
+                    fullName: document.getElementById("name").value.trim(),
+                    mobile: document.getElementById("mobile").value.trim(),
+                    email: document.getElementById("email").value.trim(),
+                    address: document.getElementById("address").value.trim(),
+                    city: document.getElementById("city").value.trim(),
+                    pinCode: document.getElementById("pincode").value.trim(),
+
+                    paymentMethod: paymentOption.value,
+                    status: "Pending",
+                    createdAt: serverTimestamp()
+                };
+
+                try {
+
+                    // Save to Firebase Database
+                    const docRef = await addDoc(
+                        collection(db, "orders"),
+                        order
+                    );
+
+                    console.log("Order Saved:", docRef.id);
+
+                    // Success Animation
+                    const screen = document.getElementById("successScreen");
+                    const loader = document.getElementById("loaderBox");
+                    const success = document.getElementById("successCard");
+                    const loadingText = document.getElementById("loadingText");
+
+                    screen.classList.add("active");
+                    document.body.style.overflow = "hidden";
+
+                    loader.style.display = "block";
+                    success.style.display = "none";
+
+                    const messages = [
+                        "Connecting to server...",
+                        "Saving customer details...",
+                        "Processing your order...",
+                        "Almost completed..."
+                    ];
+
+                    for (const message of messages) {
+                        loadingText.textContent = message;
+                        await new Promise(resolve => setTimeout(resolve, 1000));
+                    }
+
+                    loader.style.display = "none";
+                    success.style.display = "block";
+
+                    const sound = document.getElementById("successSound");
+
+                    if (sound) {
+                        sound.currentTime = 0;
+                        sound.play().catch(() => { });
+                    }
+
+                    orderForm.reset();
+
+                } catch (error) {
+
+                    console.error("Firebase Error:", error);
+                    alert("Order failed! Please try again.");
+
+                }
+
+            });
+
+
+
+
+        </script>
+
+</body>
+
+</html>

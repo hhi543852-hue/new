@@ -1,0 +1,229 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --green: #168b45;
+    --dark-green: #064d2c;
+    --light-green: #eaffef;
+    --gold: #f5c542;
+    --dark: #10271a;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    background:
+        radial-gradient(circle at 10% 20%, #d9ffe5, transparent 35%),
+        linear-gradient(135deg, #f6fff8, #e8f8ec);
+    overflow-x: hidden;
+}
+
+
+.head-logo {
+    width: 100%;
+    min-height: 85px;
+    padding: 12px 30px;
+    display: flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.85);
+    box-shadow: 0 5px 20px #064d2c20;
+    animation: slideDown 0.8s ease;
+}
+
+.head-logo h1 {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-size: 35px;
+    color: var(--dark-green);
+}
+
+.head-logo img {
+    width: 75px;
+    height: 65px;
+    object-fit: contain;
+}
+
+
+.box {
+    padding: 50px 20px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1px;
+
+}
+
+.box1 {
+    max-width: 650px;
+    margin: 20px auto;
+    padding: 35px;
+    background: var(--dark);
+    border-radius: 25px;
+    box-shadow: 0 15px 35px #064d2c35;
+    animation: fadeUp 1s ease;
+}
+
+.things {
+    text-align: center;
+}
+
+.things img {
+    display: block;
+    width: min(100%, 350px);
+    height: 280px;
+    object-fit: cover;
+    margin: 0 auto 25px;
+    border-radius: 20px;
+    transition: 0.4s;
+}
+
+.things img:hover {
+    transform: scale(1.05);
+}
+
+.things h2 {
+    color: var(--light-green);
+    font-size: 30px;
+    margin: 15px 0;
+}
+
+.description {
+    color: white;
+    font-size: 17px;
+    margin: 15px 0;
+}
+
+.price {
+    color: var(--gold);
+    font-size: 20px;
+    font-weight: bold;
+    margin: 20px 0;
+}
+
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.home-btn,
+.order-btn {
+    display: inline-block;
+    padding: 12px 25px;
+    border-radius: 14px;
+    text-decoration: none;
+    font-size: 20px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.home-btn {
+    background: var(--gold);
+    color: black;
+}
+
+.order-btn {
+    background: #FF8A5B;
+    color: black;
+    animation: cartMove 2s ease-in-out infinite;
+}
+
+.home-btn:hover,
+.order-btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 18px #00000050;
+    cursor: pointer;
+}
+
+
+footer {
+    margin-top: 30px;
+    padding: 20px;
+    text-align: center;
+    color: var(--dark-green);
+    border-top: 2px solid var(--dark);
+    font-size: 14px;
+}
+
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+@media (max-width: 600px) {
+
+    .head-logo {
+        min-height: 65px;
+        padding: 10px 15px;
+    }
+
+    .head-logo h1 {
+        font-size: 23px;
+        gap: 8px;
+    }
+
+    .head-logo img {
+        width: 55px;
+        height: 50px;
+    }
+
+    .box {
+        padding: 20px 12px;
+    }
+
+    .box1 {
+        padding: 25px 15px;
+    }
+
+    .things img {
+        height: 230px;
+    }
+
+    .things h2 {
+        font-size: 24px;
+    }
+
+    .home-btn,
+    .order-btn {
+        font-size: 17px;
+        padding: 10px 18px;
+    }
+}
+
+@media (max-width: 380px) {
+
+    .head-logo h1 {
+        font-size: 19px;
+    }
+
+    .things img {
+        height: 190px;
+    }
+}

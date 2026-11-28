@@ -1,0 +1,317 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --green: #168b45;
+    --dark-green: #064d2c;
+    --light-green: #eaffef;
+    --gold: #f5c542;
+    --white: #ffffff;
+    --dark: #10271a;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Poppins', sans-serif;
+
+    background:
+        radial-gradient(circle at 10% 20%, #d9ffe5 0%, transparent 35%),
+        radial-gradient(circle at 90% 80%, #c8f5d5 0%, transparent 35%),
+        linear-gradient(135deg, #f6fff8, #e8f8ec);
+
+    overflow-x: hidden;
+}
+
+
+.head-logo {
+    width: 96%;
+    min-height: 85px;
+    margin: 12px auto;
+    padding: 15px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(20px);
+    border: 1px solid white;
+    border-radius: 20px;
+    box-shadow: 0 10px 35px rgba(15, 100, 48, 0.10);
+    animation: navDown 0.8s ease;
+}
+
+.text h1 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    font-size: 38px;
+    font-weight: 900;
+    letter-spacing: -1px;
+    color: var(--dark-green);
+}
+
+.text img {
+    width: 75px;
+    height: 70px;
+    object-fit: contain;
+    animation: cartMove 2s ease-in-out infinite;
+}
+
+
+.pet-box {
+    width: 75%;
+    max-width: 950px;
+    margin: 65px auto;
+    padding: 55px 35px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid var(--green);
+    border-radius: 25px;
+    box-shadow: 0 10px 35px rgba(15, 100, 48, 0.10);
+    transition: 0.4s;
+    animation: fadeUp 1s ease;
+}
+
+.pet-box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 45px rgba(15, 100, 48, 0.18);
+}
+
+.pet-box h2 {
+    color: var(--dark-green);
+    font-size: 42px;
+    font-weight: 900;
+}
+
+
+.main-image {
+    width: 100%;
+    max-width: 450px;
+    height: 380px;
+    object-fit: cover;
+    border-radius: 25px;
+    transition: 0.4s;
+}
+
+.main-image:hover {
+    transform: scale(1.04);
+}
+
+
+.pet-list {
+    list-style: none;
+
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+}
+
+.pet-list li {
+    color: var(--dark-green);
+    background: var(--light-green);
+    padding: 12px 20px;
+    border-radius: 15px;
+    font-family: Georgia, serif;
+    font-size: 18px;
+    font-weight: 900;
+    transition: 0.3s;
+}
+
+.pet-list li:hover {
+    background: var(--green);
+    color: white;
+    transform: translateY(-5px);
+}
+
+
+.shop-info {
+    color: var(--dark-green);
+    font-size: 18px;
+    font-weight: 800;
+    line-height: 2;
+}
+
+
+.shop-button {
+    display: inline-block;
+    padding: 15px 30px;
+    background: var(--green);
+    color: var(--gold);
+    text-decoration: none;
+    font-size: 20px;
+    font-weight: 900;
+    border: 2px solid var(--gold);
+    border-radius: 25px;
+    box-shadow: 0 5px 15px rgba(148, 109, 1, 0.25);
+    transition: 0.3s;
+}
+
+.shop-button:hover {
+    background: var(--gold);
+    color: var(--dark-green);
+    border-color: var(--dark-green);
+    transform: scale(1.06);
+    cursor: pointer;
+}
+
+
+.footer {
+    padding: 20px;
+    text-align: center;
+    color: var(--dark-green);
+    font-size: 14px;
+    font-weight: 600;
+    border-top: 2px solid var(--dark);
+}
+
+
+@keyframes navDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes cartMove {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+@media screen and (max-width: 768px) {
+
+    .head-logo {
+        width: 94%;
+        padding: 12px;
+    }
+
+    .text h1 {
+        font-size: 28px;
+    }
+
+    .text img {
+        width: 60px;
+        height: 55px;
+    }
+
+    .pet-box {
+        width: 90%;
+        margin: 35px auto;
+        padding: 35px 20px;
+    }
+
+    .pet-box h2 {
+        font-size: 30px;
+    }
+
+    .main-image {
+        height: auto;
+        max-width: 350px;
+    }
+
+    .pet-list li {
+        font-size: 16px;
+    }
+
+    .shop-info {
+        font-size: 16px;
+    }
+
+    .shop-button {
+        font-size: 17px;
+    }
+}
+
+
+@media screen and (max-width: 480px) {
+
+    .head-logo {
+        min-height: 65px;
+        padding: 8px;
+    }
+
+    .text h1 {
+        font-size: 21px;
+        gap: 5px;
+    }
+
+    .text img {
+        width: 48px;
+        height: 45px;
+    }
+
+    .pet-box {
+        width: 92%;
+        margin: 25px auto;
+        padding: 25px 12px;
+        gap: 18px;
+    }
+
+    .pet-box h2 {
+        font-size: 24px;
+    }
+
+    .main-image {
+        max-width: 100%;
+        border-radius: 18px;
+    }
+
+    .pet-list {
+        gap: 10px;
+    }
+
+    .pet-list li {
+        font-size: 14px;
+        padding: 10px 13px;
+    }
+
+    .shop-info {
+        font-size: 14px;
+        line-height: 2;
+    }
+
+    .shop-button {
+        padding: 12px 20px;
+        font-size: 15px;
+    }
+
+    .footer {
+        font-size: 12px;
+    }
+}
